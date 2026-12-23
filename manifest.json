@@ -1,0 +1,28 @@
+{
+  "name": "হিসাব খাতা — দৈনিক খরচ ও আয়",
+  "short_name": "হিসাব খাতা",
+  "description": "দৈনিক খরচ ও আয়ের হিসাব রাখার সহজ অফলাইন অ্যাপ",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b5e20",
+  "theme_color": "#1b5e20",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
