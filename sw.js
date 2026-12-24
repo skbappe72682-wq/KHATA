@@ -1,5 +1,5 @@
 // হিসাব খাতা — Service Worker (v4 with avatar.png)
-const CACHE = "hisabkhata-v4";
+const CACHE = "hisabkhata-v5";
 const ASSETS = [
   "./",
   "./index.html",
