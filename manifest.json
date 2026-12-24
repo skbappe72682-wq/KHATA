@@ -1,7 +1,8 @@
 {
-  "name": "হিসাব খাতা — দৈনিক খরচ ও আয়",
+  "name": "হিসাব খাতা",
   "short_name": "হিসাব খাতা",
-  "description": "দৈনিক খরচ ও আয়ের হিসাব রাখার সহজ অফলাইন অ্যাপ",
+  "description": "দৈনিক খরচ ও আয়ের হিসাব — Developed by Bappe Nafiz",
+  "author": "Bappe Nafiz",
   "lang": "bn",
   "dir": "ltr",
   "start_url": "./",
