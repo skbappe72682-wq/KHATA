@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>হিসাব খাতা</title>
-
-<!-- ===== PWA মেটা ===== -->
+<meta name="author" content="Bappe Nafiz">
 <meta name="theme-color" content="#1b5e20">
-<meta name="description" content="দৈনিক খরচ ও আয়ের হিসাব">
+<meta name="description" content="দৈনিক খরচ ও আয়ের হিসাব — Developed by Bappe Nafiz">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -15,7 +14,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="হিসাব খাতা">
 <meta name="mobile-web-app-capable" content="yes">
-
 <style>
 :root{
   --green:#2e7d32;--dark:#1b5e20;--bg:#f1f6f1;--card:#ffffff;--text:#1f2937;
@@ -106,12 +104,48 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 .chip-x{width:auto;margin:0;padding:0 5px;border:none;background:transparent;color:var(--red);font-size:14px;font-weight:bold;cursor:pointer}
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#323232;color:#fff;padding:10px 18px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-/* ===== PWA: অফলাইন ব্যানার ===== */
 #offlineBar{display:none;background:#ffebee;color:#c62828;text-align:center;padding:5px;font-size:12px;font-weight:bold;border-bottom:1px solid #ffcdd2}
 #offlineBar.show{display:block}
+
+/* ===== Custom Branded Splash Screen ===== */
+#appSplash{
+  position:fixed;inset:0;background:#1b5e20;z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .45s ease, visibility .45s;
+}
+#appSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.avatar-circle{
+  border-radius:50%;overflow:hidden;background:#fff;
+  border:2px solid #ffd600;flex-shrink:0;
+}
+.avatar-circle img{
+  width:100%;height:100%;object-fit:cover;object-position:center 20%;
+  transform:scale(1.85);display:block;
+}
 </style>
 </head>
 <body>
+
+<!-- ===== Custom Branded Splash Screen ===== -->
+<div id="appSplash" onclick="this.classList.add('hide')">
+  <div style="width:86px;height:86px;border-radius:50%;background:#ffd600;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:bold;color:#1b5e20;box-shadow:0 6px 20px rgba(0,0,0,.3)">
+    ৳
+  </div>
+  <h2 style="color:#fff;margin:14px 0 2px;font-size:22px">হিসাব খাতা</h2>
+  <p style="color:#c8e6c9;margin:0;font-size:13px">দৈনিক খরচ ও আয়ের হিসাব</p>
+
+  <div style="position:absolute;bottom:36px;text-align:center;width:100%;padding:0 16px">
+    <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:30px;border:1px solid rgba(255,255,255,.25)">
+      <div class="avatar-circle" style="width:42px;height:42px">
+        <img src="./avatar.png" alt="Bappe Nafiz">
+      </div>
+      <div style="text-align:left">
+        <div style="color:#fff;font-size:12px;font-weight:bold">Developed by Bappe Nafiz</div>
+        <div style="color:#c8e6c9;font-size:10px">© ২০২৬ • Made with ❤️</div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="offlineBar">📴 অফলাইন মোড — সব ডেটা ফোনে সেভ আছে</div>
 
@@ -128,9 +162,9 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 
 <section id="tab-dash" class="tab active">
   <div class="month-nav">
-    <button data-action="month-prev">◀️</button>
+    <button data-action="month-prev">◀</button>
     <b id="dashMonthLabel">—</b>
-    <button data-action="month-next">▶️</button>
+    <button data-action="month-next">▶</button>
   </div>
   <div class="card">
     <h3>📊 মাসিক সারসংক্ষেপ</h3>
@@ -238,6 +272,19 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
     <input type="file" id="importFile" accept=".json,application/json">
     <button class="red" data-action="reset-all" style="margin-top:10px">🗑️ সব ডেটা রিসেট</button>
   </div>
+
+  <!-- Developer Identity Card -->
+  <div class="card" style="text-align:center;padding:16px 12px">
+    <div class="avatar-circle" style="width:88px;height:88px;margin:4px auto 8px;border:3px solid var(--green);box-shadow:0 3px 10px rgba(0,0,0,.25)">
+      <img src="./avatar.png" alt="Bappe Nafiz">
+    </div>
+    <b style="font-size:16px;color:var(--dark)">Bappe Nafiz</b>
+    <div class="muted" style="margin-top:2px">Developer & Creator</div>
+    <div style="margin-top:8px;font-size:12px;color:var(--muted)">
+      📒 হিসাব খাতা অ্যাপটি তৈরি ও ডিজাইন করেছেন <b>Bappe Nafiz</b>
+    </div>
+    <div style="margin-top:4px;font-size:11px;color:var(--muted)">© ২০২৬ • Made with ❤️</div>
+  </div>
 </section>
 
 </main>
@@ -253,7 +300,6 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 <div id="toast"></div>
 
 <script>
-/* ================= ডিফল্ট ডেটা ================= */
 const DEFAULT_CATEGORIES = {
   "Tong Store": ["TEA","BIRI","COFFEE"],
   "Mudi Dokan": ["shampoo","body spray","shower gel","dish wash","detergent","toilet cleaner","toot paste","chili powder","mosquiter","turmeric powder","gorom masal","face wash","napkin","air freshner","soap","chinigura rice","hair oil","rice","Jira","Dunia","Potato","Atta","onion","Ada","Soyaben Oil","Musuri Dal","Rosun","salt","Pasta","Cini","milk","BIRIYANI masala","glass cleaner","tomato sauce","Fair and love","Body Lotion","con","Tape"],
@@ -577,64 +623,49 @@ document.addEventListener("input", e=>{
   else if(t.id==="logSearch"){ state.filter.q=t.value; renderLogList(); }
 });
 
-/* ================= PWA: ইনস্টল + সার্ভিস ওয়ার্কার ================= */
 let deferredPrompt = null;
 const installBtn = document.getElementById("installBtn");
-
 window.addEventListener("beforeinstallprompt", e=>{
-  e.preventDefault();
-  deferredPrompt = e;
-  installBtn.style.display = "inline-block";
+  e.preventDefault(); deferredPrompt = e; installBtn.style.display = "inline-block";
 });
-
 window.addEventListener("appinstalled", ()=>{
-  deferredPrompt = null;
-  installBtn.style.display = "none";
-  toast("✔️ অ্যাপ ইনস্টল হয়েছে");
+  deferredPrompt = null; installBtn.style.display = "none"; toast("✔️ অ্যাপ ইনস্টল হয়েছে");
 });
-
 function doInstall(){
-  if(!deferredPrompt){
-    toast("ℹ️ ব্রাউজার মেনু থেকে 'Add to Home Screen' চাপুন");
-    return;
-  }
+  if(!deferredPrompt){ toast("ℹ️ ব্রাউজার মেনু থেকে 'Add to Home screen' চাপুন"); return; }
   deferredPrompt.prompt();
   deferredPrompt.userChoice.then(choice=>{
-    if(choice.outcome === "accepted"){
-      installBtn.style.display = "none";
-      toast("✔️ ইনস্টল শুরু হয়েছে");
-    }
+    if(choice.outcome === "accepted"){ installBtn.style.display = "none"; toast("✔️ ইনস্টল শুরু হয়েছে"); }
     deferredPrompt = null;
   });
 }
 
-/* অফলাইন/অনলাইন ইন্ডিকেটর */
 function updateOnlineBar(){
   const bar = document.getElementById("offlineBar");
-  if(navigator.onLine) bar.classList.remove("show");
-  else bar.classList.add("show");
+  if(navigator.onLine) bar.classList.remove("show"); else bar.classList.add("show");
 }
 window.addEventListener("online", updateOnlineBar);
 window.addEventListener("offline", updateOnlineBar);
 updateOnlineBar();
 
-/* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন */
 if("serviceWorker" in navigator){
   window.addEventListener("load", ()=>{
     navigator.serviceWorker.register("./sw.js").then(reg=>{
       console.log("SW registered:", reg.scope);
-    }).catch(err=>{
-      console.warn("SW registration failed:", err);
-    });
+    }).catch(err=>console.warn("SW registration failed:", err));
   });
 }
 
-/* ================= শুরু ================= */
 function renderAll(){ renderDash(); renderExpenseForm(); renderIncomes(); renderLog(); renderManage();
   document.getElementById("inDate").value=todayStr(); }
 applyTheme(); renderAll(); switchTab("dash");
 
-/* iOS-এর জন্য প্রথমবার ইনস্টল হিন্ট */
+/* স্প্ল্যাশ স্ক্রিন অটো-হাইড */
+setTimeout(()=>{
+  const sp = document.getElementById("appSplash");
+  if(sp) sp.classList.add("hide");
+}, 1800);
+
 (function iosInstallHint(){
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
@@ -642,7 +673,7 @@ applyTheme(); renderAll(); switchTab("dash");
     setTimeout(()=>{
       toast("📲 Share বাটন → Add to Home Screen দিলে অ্যাপের মতো ইনস্টল হবে");
       localStorage.setItem("iosHintShown","1");
-    }, 1500);
+    }, 2500);
   }
 })();
 </script>
