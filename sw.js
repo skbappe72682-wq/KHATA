@@ -1,5 +1,5 @@
-// হিসাব খাতা — Service Worker (v7 centered avatar)
-const CACHE = "hisabkhata-v7";
+// হিসাব খাতা — Service Worker (v8 with debt ledger)
+const CACHE = "hisabkhata-v8";
 const ASSETS = [
   "./",
   "./index.html",
