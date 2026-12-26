@@ -1,5 +1,5 @@
-// হিসাব খাতা — Service Worker (v8 with debt ledger)
-const CACHE = "hisabkhata-v8";
+// হিসাব খাতা — Service Worker (v9 beneficiary + reorder)
+const CACHE = "hisabkhata-v9";
 const ASSETS = [
   "./",
   "./index.html",
