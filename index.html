@@ -6,7 +6,7 @@
 <title>হিসাব খাতা</title>
 <meta name="author" content="Bappe Nafiz">
 <meta name="theme-color" content="#1b5e20">
-<meta name="description" content="দৈনিক খরচ, আয় ও ধার-দেনার হিসাব — Developed by Bappe Nafiz">
+<meta name="description" content="দৈনিক খরচ, আয়, ধার-দেনা ও লোন EMI — Developed by Bappe Nafiz">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -66,6 +66,7 @@ button.orange{background:var(--orange);color:#fff;border:none;font-weight:bold}
 .bar-head b{color:var(--dark)}
 .bar{background:var(--border);height:9px;border-radius:6px;overflow:hidden}
 .bar-fill{background:linear-gradient(90deg,var(--green),var(--chip-b));height:100%;border-radius:6px;transition:width .3s}
+.bar-fill.blue{background:linear-gradient(90deg,#1565c0,#64b5f6)}
 .row-line{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px dashed var(--border);font-size:13px;gap:6px}
 .row-line:last-child{border:none}
 .row-line.warn b{color:var(--red)}
@@ -75,6 +76,7 @@ button.orange{background:var(--orange);color:#fff;border:none;font-weight:bold}
 .li-main small{color:var(--muted);font-size:11px}
 .li-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .mini-btn{border:none;border-radius:6px;padding:5px 8px;font-size:12px;width:auto;margin:0;cursor:pointer}
+.mini-btn:disabled{opacity:.35;cursor:not-allowed}
 .mini-btn.edit{background:#fff59d;color:#333}
 .mini-btn.del{background:#ef9a9a;color:#b71c1c}
 .mini-btn.add{background:#a5d6a7;color:#1b5e20}
@@ -85,6 +87,7 @@ button.orange{background:var(--orange);color:#fff;border:none;font-weight:bold}
 .due-tag{background:var(--red);color:#fff}
 .pay-tag{background:#1565c0;color:#fff}
 .recv-tag{background:#2e7d32;color:#fff}
+.loan-tag{background:#6a1b9a;color:#fff}
 .ok-tag{background:#e8f5e9;color:#1b5e20;border:1px solid #81c784}
 .cat-box{background:var(--card);border-radius:10px;margin-bottom:8px;overflow:hidden;border:1px solid var(--chip-b)}
 .cat-head{background:var(--yellow);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:bold;color:#000}
@@ -115,20 +118,26 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 #offlineBar{display:none;background:#ffebee;color:#c62828;text-align:center;padding:5px;font-size:12px;font-weight:bold;border-bottom:1px solid #ffcdd2}
 #offlineBar.show{display:block}
 
-/* ===== Debt / Dhar Styles ===== */
+/* ===== Debt / Dhar / Loan Styles ===== */
 .debt-card{background:var(--card);border-radius:10px;padding:10px;margin-bottom:9px;box-shadow:var(--shadow);border-left:5px solid var(--blue)}
 .debt-card.payable{border-left-color:var(--red)}
+.debt-card.loan{border-left-color:#6a1b9a}
 .debt-card.closed{opacity:.78;border-left-color:var(--green)}
 .debt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px}
 .debt-person{font-size:15px;font-weight:bold;color:var(--dark)}
-.debt-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.debt-numbers{display:flex;justify-content:space-between;gap:6px;background:var(--bg);padding:7px 9px;border-radius:8px;font-size:12px;margin:6px 0}
+.debt-meta{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.debt-numbers{display:flex;justify-content:space-between;gap:6px;background:var(--bg);padding:7px 9px;border-radius:8px;font-size:12px;margin:6px 0;flex-wrap:wrap}
+.debt-numbers>div{flex:1;min-width:80px}
 .debt-numbers b{display:block;font-size:14px;color:var(--text)}
 .debt-numbers .rem b{color:var(--red)}
 .debt-card.closed .debt-numbers .rem b{color:var(--green)}
+.loan-preview{background:#f3e5f5;border:1px solid #ce93d8;border-radius:8px;padding:9px;margin:8px 0;font-size:12px;color:#4a148c}
+[data-theme="dark"] .loan-preview{background:#2a1a33;border-color:#6a1b9a;color:#e1bee7}
+.loan-preview b{font-size:14px}
+.loan-preview .lp-row{display:flex;justify-content:space-between;padding:2px 0}
 .pay-box{background:var(--bg);border:1px dashed var(--chip-b);border-radius:8px;padding:8px;margin-top:7px}
 .pay-history{margin-top:8px;border-top:1px dashed var(--border);padding-top:6px}
-.pay-hist-item{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 2px;border-bottom:1px dotted var(--border)}
+.pay-hist-item{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 2px;border-bottom:1px dotted var(--border);gap:6px}
 .pay-hist-item:last-child{border:none}
 .pay-hist-item b{color:var(--dark)}
 
@@ -157,7 +166,7 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
     ৳
   </div>
   <h2 style="color:#fff;margin:14px 0 2px;font-size:22px">হিসাব খাতা</h2>
-  <p style="color:#c8e6c9;margin:0;font-size:13px">দৈনিক খরচ, আয় ও ধার-দেনার হিসাব</p>
+  <p style="color:#c8e6c9;margin:0;font-size:13px">দৈনিক খরচ, আয়, ধার-দেনা ও লোন EMI</p>
 
   <div style="position:absolute;bottom:36px;text-align:center;width:100%;padding:0 16px">
     <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);padding:8px 16px 8px 10px;border-radius:40px;border:1px solid rgba(255,255,255,.25)">
@@ -202,12 +211,12 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
     </div>
   </div>
   <div class="card">
-    <h3>🤝 ধার-দেনা সারসংক্ষেপ</h3>
+    <h3>🤝 ধার-দেনা ও লোন সারসংক্ষেপ</h3>
     <div class="grid2">
       <div class="stat"><small>আমি পাবো (পাওনা)</small><b id="dDebtRecv">0 ৳</b></div>
-      <div class="stat warn"><small>আমি দিবো (দেনা)</small><b id="dDebtPay">0 ৳</b></div>
+      <div class="stat warn"><small>আমি দিবো (ধার+লোন)</small><b id="dDebtPay">0 ৳</b></div>
     </div>
-    <button class="blue" style="margin-top:8px" data-action="tab" data-tab="debt">🤝 ধার-দেনা খাতা খুলুন</button>
+    <button class="blue" style="margin-top:8px" data-action="tab" data-tab="debt">🤝 ধার ও লোন খাতা খুলুন</button>
   </div>
   <div class="card"><h3>🎯 কার জন্য কত খরচ</h3><div id="dashBeneficiaries"></div></div>
   <div class="card"><h3>🟡 ক্যাটাগরি অনুযায়ী খরচ</h3><div id="dashCats"></div></div>
@@ -238,6 +247,11 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
     </div>
     <label class="lbl">কার জন্য খরচ (ঐচ্ছিক)</label>
     <select id="exBeneficiary"></select>
+
+    <label class="lbl">📍 কোথায় খরচ হয়েছে (দোকান / স্থান)</label>
+    <input id="exPlace" list="placeList" placeholder="যেমন: Mahedi store, বাজার, অনলাইন">
+    <datalist id="placeList"></datalist>
+
     <label class="lbl">নোট</label>
     <input id="exNote" placeholder="ঐচ্ছিক">
     <button class="primary" data-action="save-expense" id="expSaveBtn">✔️ সেভ করুন</button>
@@ -262,46 +276,63 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
   <div class="card"><h3>📥 সব আয়</h3><div id="incomeList"></div></div>
 </section>
 
-<!-- ================= ধার-দেনা ================= -->
+<!-- ================= ধার-দেনা ও লোন ================= -->
 <section id="tab-debt" class="tab">
   <div class="card">
-    <h3>🤝 ধার-দেনার সারসংক্ষেপ</h3>
+    <h3>🤝 ধার ও লোন সারসংক্ষেপ</h3>
     <div class="grid2">
       <div class="stat"><small>আমি পাবো (পাওনা)</small><b id="debtRecvTotal">0 ৳</b></div>
-      <div class="stat warn"><small>আমি দিবো (দেনা)</small><b id="debtPayTotal">0 ৳</b></div>
+      <div class="stat warn"><small>আমি দিবো (ধার+লোন)</small><b id="debtPayTotal">0 ৳</b></div>
     </div>
     <div class="stat info" style="margin-top:8px">
       <small>নিট অবস্থা (পাওনা − দেনা)</small>
       <b id="debtNetTotal">0 ৳</b>
     </div>
+    <div class="muted" id="loanEmiSummary" style="margin-top:6px"></div>
   </div>
 
   <div class="card">
-    <h3>➕ নতুন ধার / লেনদেন যোগ করুন</h3>
+    <h3>➕ নতুন ধার / লোন যোগ করুন</h3>
     <label class="lbl">ধারের ধরন</label>
     <select id="dbtType">
       <option value="receivable">আমি ধার দিয়েছি (কাছে পাবো)</option>
-      <option value="payable">আমি ধার নিয়েছি (ফেরত দিবো)</option>
+      <option value="payable">আমি ধার নিয়েছি (সাধারণ ধার)</option>
+      <option value="loan">🏦 লোন / EMI (ব্যাংক বা প্রতিষ্ঠান)</option>
     </select>
-    <label class="lbl">কার সাথে?</label>
+
+    <label class="lbl" id="dbtPersonLabel">কার সাথে?</label>
     <input id="dbtPerson" list="peopleListDatalist" placeholder="নাম লিখুন বা বাছুন">
     <datalist id="peopleListDatalist"></datalist>
+
     <div class="row">
-      <div><label class="lbl">টাকার পরিমাণ ৳</label><input id="dbtAmt" type="number" inputmode="decimal" placeholder="0"></div>
-      <div><label class="lbl">তারিখ</label><input id="dbtDate" type="date"></div>
+      <div><label class="lbl" id="dbtAmtLabel">টাকার পরিমাণ ৳</label><input id="dbtAmt" type="number" inputmode="decimal" placeholder="0"></div>
+      <div><label class="lbl" id="dbtDateLabel">তারিখ</label><input id="dbtDate" type="date"></div>
     </div>
+
+    <!-- লোন / EMI ফিল্ড -->
+    <div id="loanFields" style="display:none">
+      <div class="row">
+        <div><label class="lbl">বার্ষিক সুদের হার (%)</label><input id="dbtRate" type="number" inputmode="decimal" step="0.01" placeholder="যেমন: 12"></div>
+        <div><label class="lbl">মেয়াদ (কত মাস)</label><input id="dbtMonths" type="number" inputmode="numeric" placeholder="যেমন: 24"></div>
+      </div>
+      <label class="lbl">মাসিক EMI ৳ (স্বয়ংক্রিয় হিসাব, দরকারে বদলান)</label>
+      <input id="dbtEmi" type="number" inputmode="decimal" step="0.01" placeholder="EMI">
+      <div class="loan-preview" id="loanPreview">মূল টাকা, সুদের হার ও মেয়াদ দিন — EMI স্বয়ংক্রিয়ভাবে হিসাব হবে।</div>
+    </div>
+
     <label class="lbl">নোট (কী কারণে নিলাম/দিলাম)</label>
     <input id="dbtNote" placeholder="ঐচ্ছিক">
-    <button class="primary" data-action="save-debt">✔️ ধার হিসাবে যোগ করুন</button>
+    <button class="primary" data-action="save-debt">✔️ হিসাবে যোগ করুন</button>
   </div>
 
   <div class="card">
-    <h3>📒 সব ধার ও লেনদেনের ইতিহাস</h3>
+    <h3>📒 সব ধার, লোন ও লেনদেনের ইতিহাস</h3>
     <div class="filter-row">
       <select id="dbtFilterType">
         <option value="ALL">সব ধরন</option>
         <option value="receivable">আমি পাবো</option>
-        <option value="payable">আমি দিবো</option>
+        <option value="payable">সাধারণ ধার (দিবো)</option>
+        <option value="loan">🏦 লোন / EMI</option>
         <option value="open">বাকি আছে</option>
         <option value="closed">পরিশোধিত</option>
       </select>
@@ -314,14 +345,15 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 <section id="tab-log" class="tab">
   <div class="card">
     <h3>📅 খরচের লগ</h3>
-    <input id="logSearch" placeholder="🔍 আইটেম, নোট, ব্যক্তি, কার জন্য খুঁজুন...">
+    <input id="logSearch" placeholder="🔍 আইটেম, স্থান, নোট, ব্যক্তি খুঁজুন...">
     <div class="filter-row">
       <select id="fMonth"></select>
       <select id="fCat"></select>
       <select id="fPerson"></select>
       <select id="fBeneficiary"></select>
+      <select id="fPlace"></select>
       <select id="fStatus">
-        <option value="ALL">সব</option>
+        <option value="ALL">সব স্ট্যাটাস</option>
         <option value="Paid">Paid</option>
         <option value="Due">Due</option>
       </select>
@@ -345,6 +377,16 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
     <p class="muted" style="margin-top:0">আইটেমের পাশে ↑ ↓ চেপে উপরে-নিচে সাজান</p>
     <input id="searchItem" placeholder="🔍 খুঁজুন...">
     <div id="manageCats" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h3>📍 স্থান / দোকান (কোথায় খরচ)</h3>
+    <p class="muted" style="margin-top:0">↑ ↓ দিয়ে উপরে-নিচে সাজান</p>
+    <div id="placeManageList"></div>
+    <div class="row" style="margin-top:6px">
+      <input id="newPlace" placeholder="নতুন দোকান/স্থানের নাম">
+      <button class="primary" style="width:90px" data-action="add-place">যোগ</button>
+    </div>
   </div>
 
   <div class="card">
@@ -372,7 +414,7 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
     <p class="muted" style="margin-top:0">ডেটা শুধু আপনার ফোনে থাকে। ফোন বদলালে হারিয়ে যাবে — তাই মাঝে মাঝে ব্যাকআপ নিন।</p>
     <button class="primary" data-action="export-json">📥 ব্যাকআপ (JSON)</button>
     <button class="blue" data-action="export-csv">📊 খরচ/আয় CSV</button>
-    <button class="blue" data-action="export-debt-csv">🤝 ধার-দেনা CSV</button>
+    <button class="blue" data-action="export-debt-csv">🤝 ধার-লোন CSV</button>
     <label class="lbl">📂 ব্যাকআপ থেকে রিস্টোর</label>
     <input type="file" id="importFile" accept=".json,application/json">
     <button class="red" data-action="reset-all" style="margin-top:10px">🗑️ সব ডেটা রিসেট</button>
@@ -398,7 +440,7 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
   <button class="active" data-action="tab" data-tab="dash"><span>📊</span>ড্যাশ</button>
   <button data-action="tab" data-tab="add"><span>➕</span>খরচ</button>
   <button data-action="tab" data-tab="income"><span>💵</span>আয়</button>
-  <button data-action="tab" data-tab="debt"><span>🤝</span>ধার</button>
+  <button data-action="tab" data-tab="debt"><span>🏦</span>ধার/লোন</button>
   <button data-action="tab" data-tab="log"><span>📋</span>লগ</button>
   <button data-action="tab" data-tab="manage"><span>⚙️</span>ম্যানেজ</button>
 </nav>
@@ -416,10 +458,11 @@ const DEFAULT_CATEGORIES = {
   "Fruit": ["apple","orange","malta","Angul Pol","mango","jackfrut","Anaros","Peyara","Jolpai","Banana","Papaya","Dalim"],
   "Auto": [], "Bus": [],
   "Cosmetics": ["CURI","VEET","PAYEL","KAJOL","KAKRA","LIPSTICK"],
-  "wife": [], "SHOPPING": []
+  "wife": [], "SHOPPING": [], "লোন / EMI": []
 };
 const DEFAULT_PEOPLE = ["Main","Bill","Ilan","Sufran","Faruk","Armu","Sumon","Vivi","WELL","RAJU","KAJOL","KANON","LADDUK"];
 const DEFAULT_BENEFICIARIES = ["নিজে / সাধারণ","স্ত্রী","বাচ্চা / ছেলে-মেয়ে","পরিবার","দোকান / ব্যবসা","অতিথি / আপ্যায়ন","অন্যান্য"];
+const DEFAULT_PLACES = ["Tong Store","Mudi Dokan","Mahedi store","বাজার","অনলাইন","হাসপাতাল / ফার্মেসি","রেস্টুরেন্ট","অন্যান্য"];
 const BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const KEY = "hisabkhata_v1";
 let db = loadDB();
@@ -428,7 +471,7 @@ const state = {
   month: todayStr().slice(0,7),
   editExpenseId: null,
   payingDebtId: null,
-  filter: { month:"ALL", category:"ALL", person:"ALL", beneficiary:"ALL", status:"ALL", q:"" }
+  filter: { month:"ALL", category:"ALL", person:"ALL", beneficiary:"ALL", place:"ALL", status:"ALL", q:"" }
 };
 
 function uid(){
@@ -442,20 +485,42 @@ function shiftMonth(m, delta){
   const d = new Date(y, mo-1+delta, 1);
   return d.getFullYear()+"-"+pad(d.getMonth()+1);
 }
+function addMonthsDate(dateStr, months){
+  if(!dateStr) dateStr = todayStr();
+  const [y,m,d] = dateStr.split("-").map(Number);
+  const dt = new Date(y, m - 1 + Number(months), d);
+  return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate());
+}
 function monthLabel(m){
   const [y,mo] = m.split("-").map(Number);
   return (BN_MONTHS[mo-1] || mo) + " " + y;
 }
-function fmt(n){ return (Number(n)||0).toLocaleString("en-IN") + " ৳"; }
+function fmt(n){
+  const num = Number(n) || 0;
+  return num.toLocaleString("en-IN", {maximumFractionDigits: 2}) + " ৳";
+}
+function round2(n){ return Math.round((Number(n)||0) * 100) / 100; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ================= EMI Calculation ================= */
+function calcEMI(principal, annualRate, months){
+  const p = Number(principal) || 0;
+  const n = Number(months) || 0;
+  const r = (Number(annualRate) || 0) / 12 / 100;
+  if(!p || !n) return 0;
+  if(r === 0) return p / n;
+  const factor = Math.pow(1 + r, n);
+  return (p * r * factor) / (factor - 1);
+}
 
 /* ================= DB ================= */
 function freshDB(){
   return {
-    version: 3,
+    version: 4,
     categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
     people: [...DEFAULT_PEOPLE],
     beneficiaries: [...DEFAULT_BENEFICIARIES],
+    places: [...DEFAULT_PLACES],
     expenses: [],
     incomes: [],
     debts: [],
@@ -471,6 +536,7 @@ function normalizeExpense(e){
     amount: Number(e.amount != null ? e.amount : (e.amt || 0)),
     person: e.person || "",
     beneficiary: e.beneficiary || e.forWhom || "নিজে / সাধারণ",
+    place: e.place || "",
     paid: e.paid === "Due" ? "Due" : "Paid",
     note: e.note || ""
   };
@@ -491,21 +557,27 @@ function normalizeDebt(d){
     amount: Number(p.amount || 0),
     note: p.note || ""
   })) : [];
+  const type = (d.type === "payable" || d.type === "loan") ? d.type : "receivable";
   return {
     id: d.id || uid(),
-    type: d.type === "payable" ? "payable" : "receivable",
+    type,
     person: d.person || "",
     amount: Number(d.amount || 0),
+    interestRate: Number(d.interestRate || 0),
+    tenureMonths: Number(d.tenureMonths || 0),
+    emiAmount: Number(d.emiAmount || 0),
     date: d.date || todayStr(),
     note: d.note || "",
     payments
   };
 }
 function normalizeDB(d){
-  d.version = 3;
+  d.version = 4;
   d.categories = (d.categories && typeof d.categories === "object") ? d.categories : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+  if(!d.categories["লোন / EMI"]) d.categories["লোন / EMI"] = [];
   d.people = Array.isArray(d.people) ? d.people : [...DEFAULT_PEOPLE];
   d.beneficiaries = Array.isArray(d.beneficiaries) && d.beneficiaries.length ? d.beneficiaries : [...DEFAULT_BENEFICIARIES];
+  d.places = Array.isArray(d.places) && d.places.length ? d.places : [...DEFAULT_PLACES];
   d.expenses = Array.isArray(d.expenses) ? d.expenses.map(normalizeExpense) : [];
   d.incomes = Array.isArray(d.incomes) ? d.incomes.map(normalizeIncome) : [];
   d.debts = Array.isArray(d.debts) ? d.debts.map(normalizeDebt) : [];
@@ -566,7 +638,7 @@ function switchTab(tab){
   if(tab === "dash") renderDash();
   if(tab === "add") renderExpenseForm();
   if(tab === "income") renderIncomes();
-  if(tab === "debt") renderDebts();
+  if(tab === "debt") { renderDebts(); onDebtTypeChange(); }
   if(tab === "log") renderLog();
   if(tab === "manage") renderManage();
   window.scrollTo(0,0);
@@ -574,7 +646,13 @@ function switchTab(tab){
 
 /* ================= Debt Helpers ================= */
 function debtPaid(d){ return (d.payments||[]).reduce((s,p) => s + Number(p.amount||0), 0); }
-function debtRemain(d){ return Math.max(0, Number(d.amount||0) - debtPaid(d)); }
+function debtTotalPayable(d){
+  if(d.type === "loan" && Number(d.emiAmount) > 0 && Number(d.tenureMonths) > 0){
+    return Number(d.emiAmount) * Number(d.tenureMonths);
+  }
+  return Number(d.amount || 0);
+}
+function debtRemain(d){ return Math.max(0, debtTotalPayable(d) - debtPaid(d)); }
 function debtClosed(d){ return debtRemain(d) <= 0.001; }
 
 /* ================= Dashboard ================= */
@@ -596,11 +674,11 @@ function renderDash(){
   document.getElementById("dDue").textContent = fmt(due);
 
   const recv = db.debts.filter(d => d.type === "receivable" && !debtClosed(d)).reduce((s,d) => s + debtRemain(d), 0);
-  const pay = db.debts.filter(d => d.type === "payable" && !debtClosed(d)).reduce((s,d) => s + debtRemain(d), 0);
+  const pay = db.debts.filter(d => (d.type === "payable" || d.type === "loan") && !debtClosed(d)).reduce((s,d) => s + debtRemain(d), 0);
   document.getElementById("dDebtRecv").textContent = fmt(recv);
   document.getElementById("dDebtPay").textContent = fmt(pay);
 
-  // Beneficiary breakdown
+  // Beneficiary
   const benTotals = {};
   exps.forEach(e => {
     const b = e.beneficiary || "নিজে / সাধারণ";
@@ -663,6 +741,7 @@ function renderExpenseForm(){
   exCat.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
   document.getElementById("exPerson").innerHTML = db.people.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
   document.getElementById("exBeneficiary").innerHTML = db.beneficiaries.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  document.getElementById("placeList").innerHTML = db.places.map(pl => `<option value="${esc(pl)}">`).join("");
   document.getElementById("quickCatBox").innerHTML = cats.map(c =>
     `<button type="button" class="chip-btn" data-action="cat-pick" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 
@@ -683,6 +762,7 @@ function renderExpenseForm(){
     if(db.people.includes(editing.person)) document.getElementById("exPerson").value = editing.person;
     const exBen = document.getElementById("exBeneficiary");
     if([...exBen.options].some(o => o.value === editing.beneficiary)) exBen.value = editing.beneficiary;
+    document.getElementById("exPlace").value = editing.place || "";
     document.getElementById("exPaid").value = editing.paid;
     document.getElementById("exNote").value = editing.note || "";
     saveBtn.textContent = "💾 আপডেট করুন";
@@ -713,24 +793,30 @@ function saveExpense(){
   const amount = Number(document.getElementById("exAmt").value);
   const person = document.getElementById("exPerson").value;
   const beneficiary = document.getElementById("exBeneficiary").value || "নিজে / সাধারণ";
+  const place = document.getElementById("exPlace").value.trim();
   const paid = document.getElementById("exPaid").value;
   const note = document.getElementById("exNote").value.trim();
 
   if(!date) return toast("তারিখ দিন");
   if(!amount || amount <= 0) return toast("সঠিক টাকার পরিমাণ দিন");
 
+  if(place && !db.places.includes(place)){
+    db.places.push(place);
+  }
+
   if(state.editExpenseId){
     const e = db.expenses.find(x => x.id === state.editExpenseId);
-    if(e) Object.assign(e, { date, category, item, amount, person, beneficiary, paid, note });
+    if(e) Object.assign(e, { date, category, item, amount, person, beneficiary, place, paid, note });
     state.editExpenseId = null;
     toast("✔️ আপডেট হয়েছে");
   }else{
-    db.expenses.unshift({ id: uid(), date, category, item, amount, person, beneficiary, paid, note });
+    db.expenses.unshift({ id: uid(), date, category, item, amount, person, beneficiary, place, paid, note });
     toast("✔️ সেভ হয়েছে: " + item + " • " + fmt(amount));
   }
   save();
   document.getElementById("exItem").value = "";
   document.getElementById("exAmt").value = "";
+  document.getElementById("exPlace").value = "";
   document.getElementById("exNote").value = "";
   renderExpenseForm();
 }
@@ -766,22 +852,94 @@ function saveIncome(){
   toast("✔️ আয় সেভ হয়েছে");
 }
 
-/* ================= Debt Tab Render ================= */
+/* ================= Debt / Loan Form Logic ================= */
+function onDebtTypeChange(){
+  const type = document.getElementById("dbtType").value;
+  const isLoan = type === "loan";
+  const loanFields = document.getElementById("loanFields");
+  if(loanFields) loanFields.style.display = isLoan ? "block" : "none";
+
+  const personLabel = document.getElementById("dbtPersonLabel");
+  const amtLabel = document.getElementById("dbtAmtLabel");
+  const dateLabel = document.getElementById("dbtDateLabel");
+  const personInput = document.getElementById("dbtPerson");
+  const amtInput = document.getElementById("dbtAmt");
+
+  if(isLoan){
+    personLabel.textContent = "ব্যাংক / প্রতিষ্ঠানের নাম";
+    personInput.placeholder = "যেমন: Dutch-Bangla Bank, BRAC";
+    amtLabel.textContent = "মূল টাকা (লোনের পরিমাণ) ৳";
+    amtInput.placeholder = "যত টাকা লোন নিয়েছেন";
+    dateLabel.textContent = "লোন শুরুর তারিখ";
+    updateLoanPreview();
+  }else if(type === "payable"){
+    personLabel.textContent = "কার কাছ থেকে ধার নিয়েছেন?";
+    personInput.placeholder = "নাম লিখুন বা বাছুন";
+    amtLabel.textContent = "টাকার পরিমাণ ৳";
+    amtInput.placeholder = "0";
+    dateLabel.textContent = "তারিখ";
+  }else{
+    personLabel.textContent = "কাকে ধার দিয়েছেন?";
+    personInput.placeholder = "নাম লিখুন বা বাছুন";
+    amtLabel.textContent = "টাকার পরিমাণ ৳";
+    amtInput.placeholder = "0";
+    dateLabel.textContent = "তারিখ";
+  }
+}
+
+function updateLoanPreview(autoCalcEmi){
+  if(document.getElementById("dbtType").value !== "loan") return;
+  const p = Number(document.getElementById("dbtAmt").value) || 0;
+  const rate = Number(document.getElementById("dbtRate").value) || 0;
+  const months = Number(document.getElementById("dbtMonths").value) || 0;
+  const emiInput = document.getElementById("dbtEmi");
+  const startDate = document.getElementById("dbtDate").value || todayStr();
+
+  if(autoCalcEmi && p > 0 && months > 0){
+    const emi = calcEMI(p, rate, months);
+    if(emi > 0) emiInput.value = round2(emi);
+  }
+
+  const emi = Number(emiInput.value) || 0;
+  const totalPayable = emi * months;
+  const totalInterest = Math.max(0, totalPayable - p);
+  const endDate = months > 0 ? addMonthsDate(startDate, months - 1) : "—";
+
+  const box = document.getElementById("loanPreview");
+  if(!p || !months || !emi){
+    box.innerHTML = "মূল টাকা, সুদের হার ও মেয়াদ দিন — EMI স্বয়ংক্রিয়ভাবে হিসাব হবে।";
+    return;
+  }
+  box.innerHTML = `
+    <div class="lp-row"><span>মাসিক EMI:</span><b>${fmt(emi)}</b></div>
+    <div class="lp-row"><span>মোট সুদ:</span><b>${fmt(totalInterest)}</b></div>
+    <div class="lp-row"><span>মোট পরিশোধযোগ্য (${months} মাস):</span><b>${fmt(totalPayable)}</b></div>
+    <div class="lp-row"><span>শেষ EMI তারিখ (আনুমানিক):</span><b>${esc(endDate)}</b></div>
+  `;
+}
+
 function renderDebts(){
   document.getElementById("peopleListDatalist").innerHTML = db.people.map(p => `<option value="${esc(p)}">`).join("");
   const dDate = document.getElementById("dbtDate");
   if(!dDate.value) dDate.value = todayStr();
 
   const openRecv = db.debts.filter(d => d.type === "receivable" && !debtClosed(d)).reduce((s,d) => s + debtRemain(d), 0);
-  const openPay  = db.debts.filter(d => d.type === "payable" && !debtClosed(d)).reduce((s,d) => s + debtRemain(d), 0);
+  const openPay  = db.debts.filter(d => (d.type === "payable" || d.type === "loan") && !debtClosed(d)).reduce((s,d) => s + debtRemain(d), 0);
   document.getElementById("debtRecvTotal").textContent = fmt(openRecv);
   document.getElementById("debtPayTotal").textContent = fmt(openPay);
   document.getElementById("debtNetTotal").textContent = fmt(openRecv - openPay);
+
+  const activeLoans = db.debts.filter(d => d.type === "loan" && !debtClosed(d));
+  const monthlyEmi = activeLoans.reduce((s,d) => s + Number(d.emiAmount||0), 0);
+  document.getElementById("loanEmiSummary").innerHTML = activeLoans.length
+    ? `🏦 চালু লোন: ${activeLoans.length} টি • মাসিক মোট EMI: <b>${fmt(monthlyEmi)}</b>`
+    : "";
 
   const filterType = document.getElementById("dbtFilterType").value || "ALL";
   let list = [...db.debts];
   if(filterType === "receivable") list = list.filter(d => d.type === "receivable");
   else if(filterType === "payable") list = list.filter(d => d.type === "payable");
+  else if(filterType === "loan") list = list.filter(d => d.type === "loan");
   else if(filterType === "open") list = list.filter(d => !debtClosed(d));
   else if(filterType === "closed") list = list.filter(d => debtClosed(d));
 
@@ -794,17 +952,21 @@ function renderDebts(){
 
   const box = document.getElementById("debtList");
   if(!list.length){
-    box.innerHTML = '<p class="muted">কোনো ধার-দেনা এন্ট্রি নেই</p>';
+    box.innerHTML = '<p class="muted">কোনো ধার-লোন এন্ট্রি নেই</p>';
     return;
   }
 
   box.innerHTML = list.map(d => {
     const paid = debtPaid(d);
+    const totalPayable = debtTotalPayable(d);
     const rem = debtRemain(d);
     const closed = debtClosed(d);
     const isRecv = d.type === "receivable";
-    const pct = d.amount > 0 ? Math.min(100, (paid / d.amount) * 100) : 0;
+    const isLoan = d.type === "loan";
+    const pct = totalPayable > 0 ? Math.min(100, (paid / totalPayable) * 100) : 0;
     const isPaying = state.payingDebtId === d.id;
+
+    const paidCount = (d.payments || []).length;
 
     const histHtml = (d.payments && d.payments.length)
       ? `<div class="pay-history">
@@ -817,18 +979,20 @@ function renderDebts(){
          </div>`
       : "";
 
+    const defaultPayAmt = isLoan ? Math.min(rem, Number(d.emiAmount||0) || rem) : rem;
+
     const payBoxHtml = isPaying
       ? `<div class="pay-box">
            <b style="font-size:13px;color:var(--dark)">
-             ${isRecv ? "💰 কার কাছে থেকে কত টাকা ফেরত পেলেন?" : "💸 কাকে কত টাকা পরিশোধ করলেন?"}
+             ${isLoan ? "💸 কত টাকা EMI পরিশোধ করলেন?" : (isRecv ? "💰 কার কাছে থেকে কত টাকা ফেরত পেলেন?" : "💸 কাকে কত টাকা পরিশোধ করলেন?")}
            </b>
            <div class="row" style="margin-top:4px">
-             <div><label class="lbl">টাকা ৳</label><input type="number" inputmode="decimal" id="payAmt_${esc(d.id)}" value="${rem > 0 ? rem : ""}" placeholder="0"></div>
+             <div><label class="lbl">টাকা ৳</label><input type="number" inputmode="decimal" step="0.01" id="payAmt_${esc(d.id)}" value="${round2(defaultPayAmt)}" placeholder="0"></div>
              <div><label class="lbl">তারিখ</label><input type="date" id="payDate_${esc(d.id)}" value="${todayStr()}"></div>
            </div>
-           <input type="text" id="payNote_${esc(d.id)}" placeholder="নোট (ঐচ্ছিক)">
+           <input type="text" id="payNote_${esc(d.id)}" placeholder="${isLoan ? 'কিস্তি নম্বর বা নোট (ঐচ্ছিক)' : 'নোট (ঐচ্ছিক)'}">
            <label style="display:flex;align-items:center;gap:7px;font-size:12px;margin:4px 0">
-             <input type="checkbox" id="paySync_${esc(d.id)}" style="width:auto;transform:scale(1.15)">
+             <input type="checkbox" id="paySync_${esc(d.id)}" style="width:auto;transform:scale(1.15)" ${isLoan ? "checked" : ""}>
              এই লেনদেনটি ${isRecv ? "আয়" : "খরচ"} খাতায়ও যোগ করুন
            </label>
            <div class="row">
@@ -838,32 +1002,49 @@ function renderDebts(){
          </div>`
       : "";
 
-    return `<div class="debt-card ${isRecv ? "" : "payable"} ${closed ? "closed" : ""}">
+    const typeBadge = isLoan
+      ? '<span class="tag loan-tag">🏦 লোন / EMI</span>'
+      : (isRecv ? '<span class="tag recv-tag">আমি পাবো</span>' : '<span class="tag due-tag">সাধারণ ধার (দিবো)</span>');
+
+    const numbersHtml = isLoan
+      ? `<div class="debt-numbers">
+           <div>মূল টাকা<b>${fmt(d.amount)}</b></div>
+           <div>মাসিক EMI<b>${fmt(d.emiAmount)}</b></div>
+           <div>মোট পরিশোধ<b>${fmt(totalPayable)}</b></div>
+         </div>
+         <div class="debt-numbers">
+           <div>পরিশোধিত (${paidCount}/${d.tenureMonths} মাস)<b>${fmt(paid)}</b></div>
+           <div class="rem">বাকি<b>${fmt(rem)}</b></div>
+         </div>`
+      : `<div class="debt-numbers">
+           <div>মোট<b>${fmt(d.amount)}</b></div>
+           <div>${isRecv ? "ফেরত পেয়েছি" : "পরিশোধ করেছি"}<b>${fmt(paid)}</b></div>
+           <div class="rem">বাকি<b>${fmt(rem)}</b></div>
+         </div>`;
+
+    const loanMeta = isLoan
+      ? `<div class="muted" style="margin-bottom:4px">🏦 ${esc(d.person||"—")} • সুদ: ${d.interestRate}% • মেয়াদ: ${d.tenureMonths} মাস • শুরু: ${esc(d.date)}</div>`
+      : `<div class="debt-person">${esc(d.person || "—")}</div>
+         <div class="debt-meta">${esc(d.date)} • ${typeBadge} ${closed ? '<span class="tag ok-tag">✅ পরিশোধিত</span>' : '<span class="tag pay-tag">বাকি আছে</span>'}</div>`;
+
+    return `<div class="debt-card ${isLoan ? "loan" : (isRecv ? "" : "payable")} ${closed ? "closed" : ""}">
       <div class="debt-head">
-        <div>
-          <div class="debt-person">${esc(d.person || "—")}</div>
-          <div class="debt-meta">
-            ${esc(d.date)} •
-            <span class="tag ${isRecv ? "recv-tag" : "due-tag"}">${isRecv ? "আমি পাবো" : "আমি দিবো"}</span>
-            ${closed ? '<span class="tag ok-tag">✅ পরিশোধিত</span>' : '<span class="tag pay-tag">বাকি আছে</span>'}
-          </div>
+        <div style="flex:1;min-width:0">
+          ${isLoan ? `<div class="debt-person">${esc(d.person || "—")} ${typeBadge} ${closed ? '<span class="tag ok-tag">✅ পরিশোধিত</span>' : '<span class="tag pay-tag">চলমান</span>'}</div>` : loanMeta}
+          ${isLoan ? `<div class="debt-meta">সুদ: ${d.interestRate}% • মেয়াদ: ${d.tenureMonths} মাস • শুরু: ${esc(d.date)}</div>` : ""}
         </div>
         <button class="del-btn" data-action="del-debt" data-id="${esc(d.id)}">🗑️</button>
       </div>
 
       ${d.note ? `<div class="muted" style="margin-bottom:5px">📝 ${esc(d.note)}</div>` : ""}
 
-      <div class="debt-numbers">
-        <div>মোট<b>${fmt(d.amount)}</b></div>
-        <div>${isRecv ? "ফেরত পেয়েছি" : "পরিশোধ করেছি"}<b>${fmt(paid)}</b></div>
-        <div class="rem">বাকি<b>${fmt(rem)}</b></div>
-      </div>
+      ${numbersHtml}
 
-      <div class="bar" style="margin-bottom:8px"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+      <div class="bar" style="margin-bottom:8px"><div class="bar-fill ${isLoan ? "blue" : ""}" style="width:${pct.toFixed(1)}%"></div></div>
 
       <div class="row">
         <button class="orange" data-action="toggle-debt-pay" data-id="${esc(d.id)}">
-          ${isPaying ? "✖️ বন্ধ করুন" : (isRecv ? "💰 টাকা ফেরত পেয়েছি" : "💸 টাকা পরিশোধ করেছি")}
+          ${isPaying ? "✖️ বন্ধ করুন" : (isLoan ? "💸 EMI পরিশোধ করুন" : (isRecv ? "💰 টাকা ফেরত পেয়েছি" : "💸 টাকা পরিশোধ করেছি"))}
         </button>
       </div>
 
@@ -880,27 +1061,57 @@ function saveDebt(){
   const date = document.getElementById("dbtDate").value || todayStr();
   const note = document.getElementById("dbtNote").value.trim();
 
-  if(!person) return toast("কার সাথে লেনদেন তার নাম লিখুন");
+  if(!person) return toast(type === "loan" ? "ব্যাংক / প্রতিষ্ঠানের নাম লিখুন" : "কার সাথে লেনদেন তার নাম লিখুন");
   if(!amount || amount <= 0) return toast("সঠিক টাকার পরিমাণ লিখুন");
 
-  if(!db.people.includes(person)) db.people.push(person);
+  if(type === "loan"){
+    const rate = Number(document.getElementById("dbtRate").value) || 0;
+    const months = Number(document.getElementById("dbtMonths").value) || 0;
+    let emi = Number(document.getElementById("dbtEmi").value) || 0;
+    if(!months || months <= 0) return toast("কত মাসের লোন তার মেয়াদ লিখুন");
+    if(!emi || emi <= 0){
+      emi = round2(calcEMI(amount, rate, months));
+      if(!emi) return toast("সঠিক EMI হিসাব হয়নি — তথ্য দেখুন");
+    }
+    db.debts.unshift({
+      id: uid(),
+      type: "loan",
+      person,
+      amount,
+      interestRate: rate,
+      tenureMonths: months,
+      emiAmount: emi,
+      date,
+      note,
+      payments: []
+    });
+  }else{
+    if(!db.people.includes(person)) db.people.push(person);
+    db.debts.unshift({
+      id: uid(),
+      type: type === "payable" ? "payable" : "receivable",
+      person,
+      amount,
+      interestRate: 0,
+      tenureMonths: 0,
+      emiAmount: 0,
+      date,
+      note,
+      payments: []
+    });
+  }
 
-  db.debts.unshift({
-    id: uid(),
-    type: type === "payable" ? "payable" : "receivable",
-    person,
-    amount,
-    date,
-    note,
-    payments: []
-  });
   save();
   document.getElementById("dbtPerson").value = "";
   document.getElementById("dbtAmt").value = "";
   document.getElementById("dbtNote").value = "";
+  document.getElementById("dbtRate").value = "";
+  document.getElementById("dbtMonths").value = "";
+  document.getElementById("dbtEmi").value = "";
+  document.getElementById("loanPreview").innerHTML = "মূল টাকা, সুদের হার ও মেয়াদ দিন — EMI স্বয়ংক্রিয়ভাবে হিসাব হবে।";
   renderDebts();
   renderDash();
-  toast("✔️ ধার হিসাবে যোগ হয়েছে");
+  toast("✔️ হিসাবে যোগ হয়েছে");
 }
 
 function addDebtPayment(debtId){
@@ -928,6 +1139,19 @@ function addDebtPayment(debtId){
         amount,
         note: note || "ধার-দেনা খাতা থেকে"
       });
+    }else if(d.type === "loan"){
+      if(!db.categories["লোন / EMI"]) db.categories["লোন / EMI"] = [];
+      db.expenses.unshift({
+        id: uid(), date,
+        category: "লোন / EMI",
+        item: "EMI: " + (d.person || "লোন"),
+        amount,
+        person: "Main",
+        beneficiary: "নিজে / সাধারণ",
+        place: d.person || "ব্যাংক",
+        paid: "Paid",
+        note: note || ("EMI কিস্তি (" + d.person + ")")
+      });
     }else{
       db.expenses.unshift({
         id: uid(), date,
@@ -936,6 +1160,7 @@ function addDebtPayment(debtId){
         amount,
         person: "Main",
         beneficiary: "নিজে / সাধারণ",
+        place: "",
         paid: "Paid",
         note: note || "ধার-দেনা খাতা থেকে"
       });
@@ -975,6 +1200,12 @@ function renderLog(){
   if(state.filter.beneficiary !== "ALL" && !bens.has(state.filter.beneficiary)) state.filter.beneficiary = "ALL";
   fb.value = state.filter.beneficiary;
 
+  const places = new Set([...db.places, ...db.expenses.map(e => e.place).filter(Boolean)]);
+  const fpl = document.getElementById("fPlace");
+  fpl.innerHTML = '<option value="ALL">সব স্থান</option>' + [...places].map(pl => `<option value="${esc(pl)}">${esc(pl)}</option>`).join("");
+  if(state.filter.place !== "ALL" && !places.has(state.filter.place)) state.filter.place = "ALL";
+  fpl.value = state.filter.place;
+
   document.getElementById("fStatus").value = state.filter.status;
   document.getElementById("logSearch").value = state.filter.q;
   renderLogList();
@@ -987,9 +1218,10 @@ function renderLogList(){
     if(f.category !== "ALL" && e.category !== f.category) return false;
     if(f.person !== "ALL" && e.person !== f.person) return false;
     if(f.beneficiary !== "ALL" && (e.beneficiary || "নিজে / সাধারণ") !== f.beneficiary) return false;
+    if(f.place !== "ALL" && (e.place || "") !== f.place) return false;
     if(f.status !== "ALL" && e.paid !== f.status) return false;
     if(q){
-      const hay = (e.item + " " + e.category + " " + (e.note||"") + " " + e.person + " " + (e.beneficiary||"")).toLowerCase();
+      const hay = (e.item + " " + e.category + " " + (e.note||"") + " " + e.person + " " + (e.beneficiary||"") + " " + (e.place||"")).toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -1003,7 +1235,7 @@ function renderLogList(){
         <div class="list-item ${e.paid==="Due" ? "due" : ""}">
           <div class="li-main">
             <div><b>${esc(e.item)}</b> <small>(${esc(e.category)})</small> — <b>${fmt(e.amount)}</b> ${e.paid==="Due" ? '<span class="tag due-tag">বাকি</span>' : ""}</div>
-            <small>${esc(e.date)} • 👤 ${esc(e.person||"—")} • 🎯 ${esc(e.beneficiary||"নিজে / সাধারণ")}${e.note ? " • " + esc(e.note) : ""}</small>
+            <small>${esc(e.date)} • 👤 ${esc(e.person||"—")} • 🎯 ${esc(e.beneficiary||"নিজে / সাধারণ")}${e.place ? " • 📍 " + esc(e.place) : ""}${e.note ? " • " + esc(e.note) : ""}</small>
           </div>
           <div class="li-actions">
             ${e.paid === "Due" ? `<button class="mini-btn paid" data-action="mark-expense-paid" data-id="${esc(e.id)}">✔️ Paid</button>` : ""}
@@ -1015,7 +1247,7 @@ function renderLogList(){
 }
 
 /* ================= Manage ================= */
-function renderManage(){ renderManageList(); renderPeople(); renderBeneficiaries(); }
+function renderManage(){ renderManageList(); renderPlaces(); renderPeople(); renderBeneficiaries(); }
 function renderManageList(){
   const q = (document.getElementById("searchItem").value || "").toLowerCase();
   const box = document.getElementById("manageCats");
@@ -1065,6 +1297,20 @@ function renderManageList(){
   box.innerHTML = html || '<p class="muted">কিছু পাওয়া যায়নি</p>';
 }
 
+function renderPlaces(){
+  document.getElementById("placeManageList").innerHTML = db.places.length
+    ? db.places.map((pl, idx) => `
+        <div class="item-row">
+          <span style="flex:1;min-width:0;word-break:break-word">${esc(pl)}</span>
+          <div class="mgmt-actions">
+            <button class="mini-btn move" data-action="move-place-up" data-idx="${idx}" ${idx===0?"disabled":""}>↑</button>
+            <button class="mini-btn move" data-action="move-place-down" data-idx="${idx}" ${idx===db.places.length-1?"disabled":""}>↓</button>
+            <button class="mini-btn del" data-action="del-place" data-idx="${idx}">🗑️</button>
+          </div>
+        </div>`).join("")
+    : '<small class="muted">কোনো স্থান নেই</small>';
+}
+
 function renderPeople(){
   document.getElementById("peopleList").innerHTML = db.people.length
     ? db.people.map((p, idx) => `
@@ -1111,31 +1357,33 @@ function downloadBlob(blob, name){
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
 function exportJSON(){
-  const payload = { app:"hisabkhata", version:3, exportedAt:new Date().toISOString(), data: db };
+  const payload = { app:"hisabkhata", version:4, exportedAt:new Date().toISOString(), data: db };
   downloadBlob(new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}), `hisabkhata_backup_${todayStr()}.json`);
   toast("✔️ ব্যাকআপ ফাইল ডাউনলোড হয়েছে");
 }
 function exportCSV(){
-  let csv = "Date,Type,Category/Source,Item,Amount,Person,Beneficiary,Status,Note\n";
+  let csv = "Date,Type,Category/Source,Item,Amount,Person,Beneficiary,Place,Status,Note\n";
   db.expenses.forEach(e => {
-    csv += `"${e.date}","Expense","${(e.category||"").replace(/"/g,'""')}","${(e.item||"").replace(/"/g,'""')}",${e.amount},"${e.person||""}","${(e.beneficiary||"নিজে / সাধারণ").replace(/"/g,'""')}","${e.paid}","${(e.note||"").replace(/"/g,'""')}"\n`;
+    csv += `"${e.date}","Expense","${(e.category||"").replace(/"/g,'""')}","${(e.item||"").replace(/"/g,'""')}",${e.amount},"${e.person||""}","${(e.beneficiary||"নিজে / সাধারণ").replace(/"/g,'""')}","${(e.place||"").replace(/"/g,'""')}","${e.paid}","${(e.note||"").replace(/"/g,'""')}"\n`;
   });
   db.incomes.forEach(i => {
-    csv += `"${i.date}","Income","${(i.source||"").replace(/"/g,'""')}","",${i.amount},"","","","${(i.note||"").replace(/"/g,'""')}"\n`;
+    csv += `"${i.date}","Income","${(i.source||"").replace(/"/g,'""')}","",${i.amount},"","","","","${(i.note||"").replace(/"/g,'""')}"\n`;
   });
   downloadBlob(new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"}), `hisabkhata_${todayStr()}.csv`);
   toast("✔️ CSV ডাউনলোড হয়েছে");
 }
 function exportDebtCSV(){
-  let csv = "Person,Type,Total Amount,Date,Paid Back,Remaining,Note,Payment History\n";
+  let csv = "Name/Bank,Type,Principal/Amount,InterestRate%,TenureMonths,EMI,TotalPayable,Date,Paid,Remaining,Note,PaymentHistory\n";
   db.debts.forEach(d => {
     const paid = debtPaid(d);
+    const total = debtTotalPayable(d);
     const rem = debtRemain(d);
     const hist = (d.payments||[]).map(p => `${p.date}:${p.amount}`).join(" | ");
-    csv += `"${(d.person||"").replace(/"/g,'""')}","${d.type==="receivable"?"Receivable(পাবো)":"Payable(দিবো)"}",${d.amount},"${d.date}",${paid},${rem},"${(d.note||"").replace(/"/g,'""')}","${hist}"\n`;
+    const tName = d.type === "receivable" ? "Receivable(পাবো)" : (d.type === "loan" ? "Loan/EMI(লোন)" : "Payable(দিবো)");
+    csv += `"${(d.person||"").replace(/"/g,'""')}","${tName}",${d.amount},${d.interestRate||0},${d.tenureMonths||0},${d.emiAmount||0},${total},"${d.date}",${paid},${rem},"${(d.note||"").replace(/"/g,'""')}","${hist}"\n`;
   });
-  downloadBlob(new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"}), `hisabkhata_dhar_${todayStr()}.csv`);
-  toast("✔️ ধার-দেনা CSV ডাউনলোড হয়েছে");
+  downloadBlob(new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"}), `hisabkhata_dhar_loan_${todayStr()}.csv`);
+  toast("✔️ ধার-লোন CSV ডাউনলোড হয়েছে");
 }
 function importJSON(file){
   const reader = new FileReader();
@@ -1205,8 +1453,8 @@ document.addEventListener("click", e => {
       break;
 
     case "save-income": saveIncome(); break;
-
     case "save-debt": saveDebt(); break;
+
     case "toggle-debt-pay": {
       const id = btn.dataset.id;
       state.payingDebtId = (state.payingDebtId === id) ? null : id;
@@ -1221,7 +1469,7 @@ document.addEventListener("click", e => {
     case "add-debt-payment": addDebtPayment(btn.dataset.id); break;
     case "del-debt": {
       const id = btn.dataset.id;
-      if(!confirm("এই ধার এন্ট্রিটি ও এর সব লেনদেন মুছে ফেলবেন?")) return;
+      if(!confirm("এই এন্ট্রিটি ও এর সব লেনদেন মুছে ফেলবেন?")) return;
       db.debts = db.debts.filter(x => x.id !== id);
       save(); renderDebts(); renderDash();
       toast("🗑️ মুছে ফেলা হয়েছে");
@@ -1377,6 +1625,41 @@ document.addEventListener("click", e => {
       break;
     }
 
+    case "add-place": {
+      const inp = document.getElementById("newPlace");
+      const val = inp.value.trim();
+      if(!val) return toast("স্থানের নাম লিখুন");
+      if(db.places.includes(val)) return toast("এই স্থান আগেই আছে");
+      db.places.push(val);
+      inp.value = "";
+      save(); renderPlaces(); renderExpenseForm(); renderLog();
+      toast("✔️ স্থান যোগ হয়েছে");
+      break;
+    }
+    case "del-place": {
+      const idx = Number(btn.dataset.idx);
+      const pl = db.places[idx];
+      if(!confirm(`"${pl}" স্থানটি ডিলিট করবেন?`)) return;
+      db.places.splice(idx, 1);
+      save(); renderPlaces(); renderExpenseForm(); renderLog();
+      toast("🗑️ মুছে ফেলা হয়েছে");
+      break;
+    }
+    case "move-place-up": {
+      const idx = Number(btn.dataset.idx);
+      if(swapArray(db.places, idx, idx-1)){
+        save(); renderPlaces(); renderExpenseForm(); renderLog();
+      }
+      break;
+    }
+    case "move-place-down": {
+      const idx = Number(btn.dataset.idx);
+      if(swapArray(db.places, idx, idx+1)){
+        save(); renderPlaces(); renderExpenseForm(); renderLog();
+      }
+      break;
+    }
+
     case "add-person": {
       const inp = document.getElementById("newPerson");
       const val = inp.value.trim();
@@ -1461,8 +1744,11 @@ document.addEventListener("change", e => {
   else if(t.id === "fCat"){ state.filter.category = t.value; renderLogList(); }
   else if(t.id === "fPerson"){ state.filter.person = t.value; renderLogList(); }
   else if(t.id === "fBeneficiary"){ state.filter.beneficiary = t.value; renderLogList(); }
+  else if(t.id === "fPlace"){ state.filter.place = t.value; renderLogList(); }
   else if(t.id === "fStatus"){ state.filter.status = t.value; renderLogList(); }
   else if(t.id === "dbtFilterType"){ renderDebts(); }
+  else if(t.id === "dbtType"){ onDebtTypeChange(); }
+  else if(t.id === "dbtDate" && document.getElementById("dbtType").value === "loan"){ updateLoanPreview(false); }
   else if(t.id === "importFile"){ if(t.files[0]) importJSON(t.files[0]); t.value = ""; }
 });
 
@@ -1470,6 +1756,12 @@ document.addEventListener("input", e => {
   const t = e.target;
   if(t.id === "searchItem"){ renderManageList(); }
   else if(t.id === "logSearch"){ state.filter.q = t.value; renderLogList(); }
+  else if(t.id === "dbtAmt" || t.id === "dbtRate" || t.id === "dbtMonths"){
+    if(document.getElementById("dbtType").value === "loan") updateLoanPreview(true);
+  }
+  else if(t.id === "dbtEmi"){
+    if(document.getElementById("dbtType").value === "loan") updateLoanPreview(false);
+  }
 });
 
 /* ================= PWA ================= */
@@ -1520,6 +1812,7 @@ function renderAll(){
   renderExpenseForm();
   renderIncomes();
   renderDebts();
+  onDebtTypeChange();
   renderLog();
   renderManage();
   document.getElementById("inDate").value = todayStr();
