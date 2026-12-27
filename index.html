@@ -140,6 +140,7 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 .pay-hist-item{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 2px;border-bottom:1px dotted var(--border);gap:6px}
 .pay-hist-item:last-child{border:none}
 .pay-hist-item b{color:var(--dark)}
+.transport-box{display:none;background:var(--chip);border:1px dashed var(--chip-b);border-radius:8px;padding:8px;margin:6px 0}
 
 /* ===== Custom Branded Splash Screen ===== */
 #appSplash{
@@ -245,12 +246,27 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
         <select id="exPaid"><option value="Paid">Paid</option><option value="Due">Due / বাকি</option></select>
       </div>
     </div>
-    <label class="lbl">কার জন্য খরচ (ঐচ্ছিক)</label>
-    <select id="exBeneficiary"></select>
 
-    <label class="lbl">📍 কোথায় খরচ হয়েছে (দোকান / স্থান)</label>
-    <input id="exPlace" list="placeList" placeholder="যেমন: Mahedi store, বাজার, অনলাইন">
-    <datalist id="placeList"></datalist>
+    <!-- এক লাইনে: আগে কোথায়, পরে কার জন্য -->
+    <div class="row">
+      <div>
+        <label class="lbl">📍 কোথায় খরচ</label>
+        <select id="exPlace"></select>
+      </div>
+      <div>
+        <label class="lbl">🎯 কার জন্য</label>
+        <select id="exBeneficiary"></select>
+      </div>
+    </div>
+
+    <!-- ট্রান্সপোর্ট রুট (Auto/Bus/Transport সিলেক্ট করলে দেখাবে) -->
+    <div id="transportFields" class="transport-box">
+      <label class="lbl" style="margin-top:0">🚌 কোথা থেকে কোথায় গেলেন (রুট)</label>
+      <div class="row">
+        <div><input id="exFrom" placeholder="কোথা থেকে (যেমন: বাসা)"></div>
+        <div><input id="exTo" placeholder="কোথায় নামলেন (যেমন: অফিস)"></div>
+      </div>
+    </div>
 
     <label class="lbl">নোট</label>
     <input id="exNote" placeholder="ঐচ্ছিক">
@@ -345,7 +361,7 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 <section id="tab-log" class="tab">
   <div class="card">
     <h3>📅 খরচের লগ</h3>
-    <input id="logSearch" placeholder="🔍 আইটেম, স্থান, নোট, ব্যক্তি খুঁজুন...">
+    <input id="logSearch" placeholder="🔍 আইটেম, স্থান, রুট, নোট, ব্যক্তি খুঁজুন...">
     <div class="filter-row">
       <select id="fMonth"></select>
       <select id="fCat"></select>
@@ -502,7 +518,6 @@ function fmt(n){
 function round2(n){ return Math.round((Number(n)||0) * 100) / 100; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-/* ================= EMI Calculation ================= */
 function calcEMI(principal, annualRate, months){
   const p = Number(principal) || 0;
   const n = Number(months) || 0;
@@ -513,10 +528,16 @@ function calcEMI(principal, annualRate, months){
   return (p * r * factor) / (factor - 1);
 }
 
+/* ট্রান্সপোর্ট ক্যাটাগরি কি না */
+function isTransportCategory(cat){
+  const c = String(cat || "").toLowerCase();
+  return /transport|auto|bus|cng|taxi|rickshaw|uber|pathao|train|launch|ferry|ট্রান্সপোর্ট|বাস|অটো|সিএনজি|রিকশা|ট্রেন|লঞ্চ/.test(c);
+}
+
 /* ================= DB ================= */
 function freshDB(){
   return {
-    version: 4,
+    version: 5,
     categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
     people: [...DEFAULT_PEOPLE],
     beneficiaries: [...DEFAULT_BENEFICIARIES],
@@ -537,6 +558,8 @@ function normalizeExpense(e){
     person: e.person || "",
     beneficiary: e.beneficiary || e.forWhom || "নিজে / সাধারণ",
     place: e.place || "",
+    from: e.from || "",
+    to: e.to || "",
     paid: e.paid === "Due" ? "Due" : "Paid",
     note: e.note || ""
   };
@@ -572,7 +595,7 @@ function normalizeDebt(d){
   };
 }
 function normalizeDB(d){
-  d.version = 4;
+  d.version = 5;
   d.categories = (d.categories && typeof d.categories === "object") ? d.categories : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
   if(!d.categories["লোন / EMI"]) d.categories["লোন / EMI"] = [];
   d.people = Array.isArray(d.people) ? d.people : [...DEFAULT_PEOPLE];
@@ -619,7 +642,6 @@ function save(){
   catch(e){ toast("❌ সেভ করা যায়নি — স্টোরেজ ভরে গেছে"); }
 }
 
-/* ================= Toast ================= */
 let toastTimer;
 function toast(msg){
   let el = document.getElementById("toast");
@@ -630,7 +652,6 @@ function toast(msg){
   toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
-/* ================= Tabs ================= */
 function switchTab(tab){
   state.tab = tab;
   document.querySelectorAll(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-"+tab));
@@ -678,7 +699,6 @@ function renderDash(){
   document.getElementById("dDebtRecv").textContent = fmt(recv);
   document.getElementById("dDebtPay").textContent = fmt(pay);
 
-  // Beneficiary
   const benTotals = {};
   exps.forEach(e => {
     const b = e.beneficiary || "নিজে / সাধারণ";
@@ -694,7 +714,6 @@ function renderDash(){
         </div>`).join("")
     : '<p class="muted">এই মাসে কোনো খরচ নেই</p>';
 
-  // Categories
   const catTotals = {};
   exps.forEach(e => { catTotals[e.category] = (catTotals[e.category]||0) + Number(e.amount||0); });
   const sorted = Object.entries(catTotals).sort((a,b) => b[1]-a[1]);
@@ -707,7 +726,6 @@ function renderDash(){
         </div>`).join("")
     : '<p class="muted">এই মাসে কোনো খরচ নেই</p>';
 
-  // Persons
   const personTotals = {};
   exps.forEach(e => { const p = e.person || "—"; personTotals[p] = (personTotals[p]||0) + Number(e.amount||0); });
   const sortedP = Object.entries(personTotals).sort((a,b) => b[1]-a[1]);
@@ -715,7 +733,6 @@ function renderDash(){
     ? sortedP.map(([p,amt]) => `<div class="row-line"><span>${esc(p)}</span><b>${fmt(amt)}</b></div>`).join("")
     : '<p class="muted">কোনো তথ্য নেই</p>';
 
-  // Due by person
   const dueByPerson = {};
   exps.filter(e => e.paid === "Due").forEach(e => {
     const p = e.person || "—";
@@ -735,13 +752,28 @@ function renderDash(){
 }
 
 /* ================= Expense Form ================= */
+function renderPlaceSelect(selectedVal){
+  const sel = document.getElementById("exPlace");
+  const list = [...db.places];
+  if(selectedVal && !list.includes(selectedVal)) list.push(selectedVal);
+  sel.innerHTML = '<option value="">— স্থান নির্বাচন (ঐচ্ছিক) —</option>' +
+    list.map(pl => `<option value="${esc(pl)}">${esc(pl)}</option>`).join("");
+  sel.value = selectedVal || "";
+}
+
+function toggleTransportFields(){
+  const cat = document.getElementById("exCat").value;
+  const box = document.getElementById("transportFields");
+  if(!box) return;
+  box.style.display = isTransportCategory(cat) ? "block" : "none";
+}
+
 function renderExpenseForm(){
   const cats = Object.keys(db.categories);
   const exCat = document.getElementById("exCat");
   exCat.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
   document.getElementById("exPerson").innerHTML = db.people.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
   document.getElementById("exBeneficiary").innerHTML = db.beneficiaries.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
-  document.getElementById("placeList").innerHTML = db.places.map(pl => `<option value="${esc(pl)}">`).join("");
   document.getElementById("quickCatBox").innerHTML = cats.map(c =>
     `<button type="button" class="chip-btn" data-action="cat-pick" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 
@@ -762,7 +794,9 @@ function renderExpenseForm(){
     if(db.people.includes(editing.person)) document.getElementById("exPerson").value = editing.person;
     const exBen = document.getElementById("exBeneficiary");
     if([...exBen.options].some(o => o.value === editing.beneficiary)) exBen.value = editing.beneficiary;
-    document.getElementById("exPlace").value = editing.place || "";
+    renderPlaceSelect(editing.place || "");
+    document.getElementById("exFrom").value = editing.from || "";
+    document.getElementById("exTo").value = editing.to || "";
     document.getElementById("exPaid").value = editing.paid;
     document.getElementById("exNote").value = editing.note || "";
     saveBtn.textContent = "💾 আপডেট করুন";
@@ -771,8 +805,11 @@ function renderExpenseForm(){
     title.textContent = "➕ নতুন খরচ";
     saveBtn.textContent = "✔️ সেভ করুন";
     cancelBtn.style.display = "none";
+    renderPlaceSelect("");
+    document.getElementById("exFrom").value = "";
+    document.getElementById("exTo").value = "";
   }
-  renderItemChips(); updateQuickCats();
+  renderItemChips(); updateQuickCats(); toggleTransportFields();
 }
 function renderItemChips(){
   const cat = document.getElementById("exCat").value;
@@ -793,30 +830,29 @@ function saveExpense(){
   const amount = Number(document.getElementById("exAmt").value);
   const person = document.getElementById("exPerson").value;
   const beneficiary = document.getElementById("exBeneficiary").value || "নিজে / সাধারণ";
-  const place = document.getElementById("exPlace").value.trim();
+  const place = document.getElementById("exPlace").value || "";
+  const from = document.getElementById("exFrom").value.trim();
+  const to = document.getElementById("exTo").value.trim();
   const paid = document.getElementById("exPaid").value;
   const note = document.getElementById("exNote").value.trim();
 
   if(!date) return toast("তারিখ দিন");
   if(!amount || amount <= 0) return toast("সঠিক টাকার পরিমাণ দিন");
 
-  if(place && !db.places.includes(place)){
-    db.places.push(place);
-  }
-
   if(state.editExpenseId){
     const e = db.expenses.find(x => x.id === state.editExpenseId);
-    if(e) Object.assign(e, { date, category, item, amount, person, beneficiary, place, paid, note });
+    if(e) Object.assign(e, { date, category, item, amount, person, beneficiary, place, from, to, paid, note });
     state.editExpenseId = null;
     toast("✔️ আপডেট হয়েছে");
   }else{
-    db.expenses.unshift({ id: uid(), date, category, item, amount, person, beneficiary, place, paid, note });
+    db.expenses.unshift({ id: uid(), date, category, item, amount, person, beneficiary, place, from, to, paid, note });
     toast("✔️ সেভ হয়েছে: " + item + " • " + fmt(amount));
   }
   save();
   document.getElementById("exItem").value = "";
   document.getElementById("exAmt").value = "";
-  document.getElementById("exPlace").value = "";
+  document.getElementById("exFrom").value = "";
+  document.getElementById("exTo").value = "";
   document.getElementById("exNote").value = "";
   renderExpenseForm();
 }
@@ -852,7 +888,7 @@ function saveIncome(){
   toast("✔️ আয় সেভ হয়েছে");
 }
 
-/* ================= Debt / Loan Form Logic ================= */
+/* ================= Debt / Loan ================= */
 function onDebtTypeChange(){
   const type = document.getElementById("dbtType").value;
   const isLoan = type === "loan";
@@ -965,7 +1001,6 @@ function renderDebts(){
     const isLoan = d.type === "loan";
     const pct = totalPayable > 0 ? Math.min(100, (paid / totalPayable) * 100) : 0;
     const isPaying = state.payingDebtId === d.id;
-
     const paidCount = (d.payments || []).length;
 
     const histHtml = (d.payments && d.payments.length)
@@ -1022,16 +1057,13 @@ function renderDebts(){
            <div class="rem">বাকি<b>${fmt(rem)}</b></div>
          </div>`;
 
-    const loanMeta = isLoan
-      ? `<div class="muted" style="margin-bottom:4px">🏦 ${esc(d.person||"—")} • সুদ: ${d.interestRate}% • মেয়াদ: ${d.tenureMonths} মাস • শুরু: ${esc(d.date)}</div>`
-      : `<div class="debt-person">${esc(d.person || "—")}</div>
-         <div class="debt-meta">${esc(d.date)} • ${typeBadge} ${closed ? '<span class="tag ok-tag">✅ পরিশোধিত</span>' : '<span class="tag pay-tag">বাকি আছে</span>'}</div>`;
-
     return `<div class="debt-card ${isLoan ? "loan" : (isRecv ? "" : "payable")} ${closed ? "closed" : ""}">
       <div class="debt-head">
         <div style="flex:1;min-width:0">
-          ${isLoan ? `<div class="debt-person">${esc(d.person || "—")} ${typeBadge} ${closed ? '<span class="tag ok-tag">✅ পরিশোধিত</span>' : '<span class="tag pay-tag">চলমান</span>'}</div>` : loanMeta}
-          ${isLoan ? `<div class="debt-meta">সুদ: ${d.interestRate}% • মেয়াদ: ${d.tenureMonths} মাস • শুরু: ${esc(d.date)}</div>` : ""}
+          <div class="debt-person">${esc(d.person || "—")} ${typeBadge} ${closed ? '<span class="tag ok-tag">✅ পরিশোধিত</span>' : '<span class="tag pay-tag">'+ (isLoan ? "চলমান" : "বাকি আছে") +'</span>'}</div>
+          <div class="debt-meta">
+            ${esc(d.date)}${isLoan ? ` • সুদ: ${d.interestRate}% • মেয়াদ: ${d.tenureMonths} মাস` : ""}
+          </div>
         </div>
         <button class="del-btn" data-action="del-debt" data-id="${esc(d.id)}">🗑️</button>
       </div>
@@ -1148,7 +1180,9 @@ function addDebtPayment(debtId){
         amount,
         person: "Main",
         beneficiary: "নিজে / সাধারণ",
-        place: d.person || "ব্যাংক",
+        place: d.person || "",
+        from: "",
+        to: "",
         paid: "Paid",
         note: note || ("EMI কিস্তি (" + d.person + ")")
       });
@@ -1161,6 +1195,8 @@ function addDebtPayment(debtId){
         person: "Main",
         beneficiary: "নিজে / সাধারণ",
         place: "",
+        from: "",
+        to: "",
         paid: "Paid",
         note: note || "ধার-দেনা খাতা থেকে"
       });
@@ -1221,7 +1257,7 @@ function renderLogList(){
     if(f.place !== "ALL" && (e.place || "") !== f.place) return false;
     if(f.status !== "ALL" && e.paid !== f.status) return false;
     if(q){
-      const hay = (e.item + " " + e.category + " " + (e.note||"") + " " + e.person + " " + (e.beneficiary||"") + " " + (e.place||"")).toLowerCase();
+      const hay = (e.item + " " + e.category + " " + (e.note||"") + " " + e.person + " " + (e.beneficiary||"") + " " + (e.place||"") + " " + (e.from||"") + " " + (e.to||"")).toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -1231,18 +1267,21 @@ function renderLogList(){
   document.getElementById("logTotal").textContent = `মোট: ${fmt(total)}  (${list.length} টি)`;
 
   document.getElementById("logList").innerHTML = list.length
-    ? list.map(e => `
+    ? list.map(e => {
+        const routeTxt = (e.from || e.to) ? ` • 🚌 ${esc(e.from || "?")} → ${esc(e.to || "?")}` : "";
+        return `
         <div class="list-item ${e.paid==="Due" ? "due" : ""}">
           <div class="li-main">
             <div><b>${esc(e.item)}</b> <small>(${esc(e.category)})</small> — <b>${fmt(e.amount)}</b> ${e.paid==="Due" ? '<span class="tag due-tag">বাকি</span>' : ""}</div>
-            <small>${esc(e.date)} • 👤 ${esc(e.person||"—")} • 🎯 ${esc(e.beneficiary||"নিজে / সাধারণ")}${e.place ? " • 📍 " + esc(e.place) : ""}${e.note ? " • " + esc(e.note) : ""}</small>
+            <small>${esc(e.date)} • 👤 ${esc(e.person||"—")} • 🎯 ${esc(e.beneficiary||"নিজে / সাধারণ")}${e.place ? " • 📍 " + esc(e.place) : ""}${routeTxt}${e.note ? " • " + esc(e.note) : ""}</small>
           </div>
           <div class="li-actions">
             ${e.paid === "Due" ? `<button class="mini-btn paid" data-action="mark-expense-paid" data-id="${esc(e.id)}">✔️ Paid</button>` : ""}
             <button class="mini-btn edit" data-action="edit-expense" data-id="${esc(e.id)}">✏️</button>
             <button class="del-btn" data-action="del-expense" data-id="${esc(e.id)}">✖️</button>
           </div>
-        </div>`).join("")
+        </div>`;
+      }).join("")
     : '<p class="muted">কোনো খরচ পাওয়া যায়নি</p>';
 }
 
@@ -1339,7 +1378,6 @@ function renderBeneficiaries(){
     : '<small class="muted">কোনো কিছু নেই</small>';
 }
 
-/* ================= Reorder Helpers ================= */
 function swapArray(arr, i, j){
   if(i<0 || j<0 || i>=arr.length || j>=arr.length) return false;
   [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -1357,17 +1395,17 @@ function downloadBlob(blob, name){
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
 function exportJSON(){
-  const payload = { app:"hisabkhata", version:4, exportedAt:new Date().toISOString(), data: db };
+  const payload = { app:"hisabkhata", version:5, exportedAt:new Date().toISOString(), data: db };
   downloadBlob(new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}), `hisabkhata_backup_${todayStr()}.json`);
   toast("✔️ ব্যাকআপ ফাইল ডাউনলোড হয়েছে");
 }
 function exportCSV(){
-  let csv = "Date,Type,Category/Source,Item,Amount,Person,Beneficiary,Place,Status,Note\n";
+  let csv = "Date,Type,Category/Source,Item,Amount,Person,Beneficiary,Place,From,To,Status,Note\n";
   db.expenses.forEach(e => {
-    csv += `"${e.date}","Expense","${(e.category||"").replace(/"/g,'""')}","${(e.item||"").replace(/"/g,'""')}",${e.amount},"${e.person||""}","${(e.beneficiary||"নিজে / সাধারণ").replace(/"/g,'""')}","${(e.place||"").replace(/"/g,'""')}","${e.paid}","${(e.note||"").replace(/"/g,'""')}"\n`;
+    csv += `"${e.date}","Expense","${(e.category||"").replace(/"/g,'""')}","${(e.item||"").replace(/"/g,'""')}",${e.amount},"${e.person||""}","${(e.beneficiary||"নিজে / সাধারণ").replace(/"/g,'""')}","${(e.place||"").replace(/"/g,'""')}","${(e.from||"").replace(/"/g,'""')}","${(e.to||"").replace(/"/g,'""')}","${e.paid}","${(e.note||"").replace(/"/g,'""')}"\n`;
   });
   db.incomes.forEach(i => {
-    csv += `"${i.date}","Income","${(i.source||"").replace(/"/g,'""')}","",${i.amount},"","","","","${(i.note||"").replace(/"/g,'""')}"\n`;
+    csv += `"${i.date}","Income","${(i.source||"").replace(/"/g,'""')}","",${i.amount},"","","","","","","${(i.note||"").replace(/"/g,'""')}"\n`;
   });
   downloadBlob(new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"}), `hisabkhata_${todayStr()}.csv`);
   toast("✔️ CSV ডাউনলোড হয়েছে");
@@ -1414,7 +1452,6 @@ function resetAll(){
   renderAll();
 }
 
-/* ================= Theme ================= */
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", db.settings.theme);
   document.getElementById("themeIcon").textContent = db.settings.theme === "dark" ? "☀️" : "🌙";
@@ -1439,7 +1476,7 @@ document.addEventListener("click", e => {
 
     case "cat-pick":
       document.getElementById("exCat").value = cat;
-      renderItemChips(); updateQuickCats();
+      renderItemChips(); updateQuickCats(); toggleTransportFields();
       break;
     case "item-pick":
       document.getElementById("exItem").value = btn.dataset.item;
@@ -1614,7 +1651,7 @@ document.addEventListener("click", e => {
     case "quick-add": {
       switchTab("add");
       document.getElementById("exCat").value = cat;
-      renderItemChips(); updateQuickCats();
+      renderItemChips(); updateQuickCats(); toggleTransportFields();
       document.getElementById("exItem").value = btn.dataset.item;
       document.getElementById("exAmt").focus();
       break;
@@ -1739,7 +1776,7 @@ document.addEventListener("click", e => {
 
 document.addEventListener("change", e => {
   const t = e.target;
-  if(t.id === "exCat"){ renderItemChips(); updateQuickCats(); }
+  if(t.id === "exCat"){ renderItemChips(); updateQuickCats(); toggleTransportFields(); }
   else if(t.id === "fMonth"){ state.filter.month = t.value; renderLogList(); }
   else if(t.id === "fCat"){ state.filter.category = t.value; renderLogList(); }
   else if(t.id === "fPerson"){ state.filter.person = t.value; renderLogList(); }
