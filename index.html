@@ -259,7 +259,7 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
       </div>
     </div>
 
-    <!-- ট্রান্সপোর্ট রুট (Auto/Bus/Transport সিলেক্ট করলে দেখাবে) -->
+    <!-- ট্রান্সপোর্ট রুট (Transport সিলেক্ট করলে দেখাবে) -->
     <div id="transportFields" class="transport-box">
       <label class="lbl" style="margin-top:0">🚌 কোথা থেকে কোথায় গেলেন (রুট)</label>
       <div class="row">
@@ -464,21 +464,66 @@ nav button.active{color:var(--green);font-weight:bold;border-top:3px solid var(-
 <div id="toast"></div>
 
 <script>
+/* ================= আপনার কাস্টম ডিফল্ট ডেটা (JSON থেকে আপডেট করা) ================= */
 const DEFAULT_CATEGORIES = {
-  "Tong Store": ["TEA","BIRI","COFFEE"],
-  "Mudi Dokan": ["shampoo","body spray","shower gel","dish wash","detergent","toilet cleaner","toot paste","chili powder","mosquiter","turmeric powder","gorom masal","face wash","napkin","air freshner","soap","chinigura rice","hair oil","rice","Jira","Dunia","Potato","Atta","onion","Ada","Soyaben Oil","Musuri Dal","Rosun","salt","Pasta","Cini","milk","BIRIYANI masala","glass cleaner","tomato sauce","Fair and love","Body Lotion","con","Tape"],
-  "Protine": ["chicken","beef","mattan","Duck","Eagg"],
-  "Fish": ["Rui Mach","Pangash","Telapiya","Silver Cup","Loita Fish","sea fish","minar cup","Koi Mach","Sing mach","Mirga","Pabda"],
-  "Resturents": ["chicken chop","nan","grill","biriyani","maonglai","Khicuri","RUTI","JILAPI"],
-  "vagetable": ["BEGUN","Fulkopi","Potol","Kaca Moris","mula","Pepe","Laou","Jinga","ladies finger","Palon Shakh","Kusi","Lal Shak","Borboti","Dundol","Pui shak","Laou Shak","Donye Pata","sim","Bada Copy","tomato","Misty Kumra","Korolla","Kakrol","Chal Kumra"],
-  "Fruit": ["apple","orange","malta","Angul Pol","mango","jackfrut","Anaros","Peyara","Jolpai","Banana","Papaya","Dalim"],
-  "Auto": [], "Bus": [],
-  "Cosmetics": ["CURI","VEET","PAYEL","KAJOL","KAKRA","LIPSTICK"],
-  "wife": [], "SHOPPING": [], "লোন / EMI": []
+  "Tong Store": [
+    "Tea","Cigarette","Coffee","Chocolate","Chanacur","Dal Vaja"
+  ],
+  "Mudi Dokan": [
+    "Body Spray","Shower Gel","Dish Wash","Detergent","Toilet Cleaner",
+    "Tooth Paste","Chili Powder","Mosquiter","Turmeric Powder","Gorom Mashla",
+    "Napkin","Air Freshner","Soap","Chinigura Rice","Hair Oil","Rice",
+    "Jira","Dunia","Potato","Atta","Onion","Ada","Soyaben Oil","Musuri Dal",
+    "Rosun","Salt","Pasta","Cini","Biriyani Masala","Glass Cleaner",
+    "Tomato Sauce","Body Lotion","Cond","Tape","Noodles"
+  ],
+  "Protine": [
+    "Chicken","Beef","Mattan","Duck","Eagg","Milk"
+  ],
+  "Fish": [
+    "Rui","Pangash","Telapiya","Silver Cup","Loita","Sea Fish","Miner cup",
+    "Koi","Sing","Mirga","Pabda","Colombo","Dila","Donkor","Kauya","Royna"
+  ],
+  "Resturents": [
+    "Chicken Chop","Nan","Grill","Biryani","Monglay","Khicuri","Ruti"
+  ],
+  "Vagetable": [
+    "Begun","Fulkopi","Potol","Kaca Moris","Mula","Pepe","Laou","Jinga",
+    "Ladies Finger","Palon Shakh","Kusi","Lal Shak","Borboti","Dundol",
+    "Pui shak","Laou Shak","Donye Pata","Shim","Bada Copy","Tomato",
+    "Misty Kumra","Korolla","Kakrol","Chal Kumra"
+  ],
+  "Fruit": [
+    "Apple","Orange","Malta","Angul Pol","Mango","Jackfrut","Anaros",
+    "Peyara","Jolpai","Banana","Papaya","Dalim","Angul","Coconut"
+  ],
+  "Transport": ["Auto","Bus","Van"],
+  "Cosmetics": [
+    "Churi","Veet","Payel","Kajol","Kakra","Lipstick","Fair&Lovely",
+    "Face Wash","Shampoo"
+  ],
+  "Shopping": [],
+  "Fast Food": [
+    "Singara","Cake","Pasta","Noodles","Piza","Burger","Halim","Chotpoti",
+    "Fuska","Biscuits","Jilapi","Chips","Ice Cream","Badam"
+  ],
+  "Medicine": ["Gas","Jor","Saline","Betha"],
+  "দিলাম": ["জরুরি","একদম"],
+  "লোন / EMI": []
 };
-const DEFAULT_PEOPLE = ["Main","Bill","Ilan","Sufran","Faruk","Armu","Sumon","Vivi","WELL","RAJU","KAJOL","KANON","LADDUK"];
-const DEFAULT_BENEFICIARIES = ["নিজে / সাধারণ","স্ত্রী","বাচ্চা / ছেলে-মেয়ে","পরিবার","দোকান / ব্যবসা","অতিথি / আপ্যায়ন","অন্যান্য"];
-const DEFAULT_PLACES = ["Tong Store","Mudi Dokan","Mahedi store","বাজার","অনলাইন","হাসপাতাল / ফার্মেসি","রেস্টুরেন্ট","অন্যান্য"];
+
+const DEFAULT_PEOPLE = [
+  "Main","Bill","Salma","Momin vai","Mustakim","Nafi"
+];
+
+const DEFAULT_BENEFICIARIES = [
+  "নিজে / সাধারণ","স্ত্রী","বাচ্চা / ছেলে-মেয়ে","পরিবার","দোকান / ব্যবসা","অতিথি / আপ্যায়ন","অন্যান্য"
+];
+
+const DEFAULT_PLACES = [
+  "Mahedi store","Tong Store","Mudi Dokan","বাজার","অনলাইন","হাসপাতাল / ফার্মেসি","রেস্টুরেন্ট","অন্যান্য"
+];
+
 const BN_MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const KEY = "hisabkhata_v1";
 let db = loadDB();
@@ -528,7 +573,6 @@ function calcEMI(principal, annualRate, months){
   return (p * r * factor) / (factor - 1);
 }
 
-/* ট্রান্সপোর্ট ক্যাটাগরি কি না */
 function isTransportCategory(cat){
   const c = String(cat || "").toLowerCase();
   return /transport|auto|bus|cng|taxi|rickshaw|uber|pathao|train|launch|ferry|ট্রান্সপোর্ট|বাস|অটো|সিএনজি|রিকশা|ট্রেন|লঞ্চ/.test(c);
