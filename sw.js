@@ -1,5 +1,5 @@
-// হিসাব খাতা — Service Worker (v11 transport route + place select)
-const CACHE = "hisabkhata-v11";
+// হিসাব খাতা — Service Worker (v12 custom categories synced)
+const CACHE = "hisabkhata-v12";
 const ASSETS = [
   "./",
   "./index.html",
